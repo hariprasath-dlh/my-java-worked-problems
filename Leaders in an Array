@@ -1,0 +1,42 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        ArrayList<Integer> list = new ArrayList<>();
+        int max = Integer.MIN_VALUE;
+
+        for (int i = n - 1; i >= 0; i--) {
+            if (arr[i] >= max) {
+                list.add(arr[i]);
+                max = arr[i];
+            }
+        }
+
+        Collections.reverse(list);
+        System.out.println(list);
+    }
+}
+
+Input: [16, 17, 4, 3, 5, 2]
+
+Output: [17, 5, 2]
+- 17 → All elements on its right are smaller.
+- 5 → Greater than 2.
+- 2 → Last element, always a leader.
+
+<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;, Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(237, 237, 237)" viewBox="0 0 340 100" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="10" width="48" height="42" rx="5" fill="#94a3b8" fill-opacity=".15" stroke="#94a3b8"/><text x="30" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">16</text><rect x="62" y="10" width="48" height="42" rx="5" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="86" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">17</text><rect x="118" y="10" width="48" height="42" rx="5" fill="#94a3b8" fill-opacity=".15" stroke="#94a3b8"/><text x="142" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">4</text><rect x="174" y="10" width="48" height="42" rx="5" fill="#94a3b8" fill-opacity=".15" stroke="#94a3b8"/><text x="198" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">3</text><rect x="230" y="10" width="48" height="42" rx="5" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="254" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">5</text><rect x="286" y="10" width="48" height="42" rx="5" fill="#16a34a" fill-opacity=".15" stroke="#16a34a"/><text x="310" y="36" font-size="18" font-weight="bold" text-anchor="middle" fill="currentColor">2</text><path d="M310 67 H30 L39 61 M30 67 L39 73" stroke="#16a34a" stroke-width="2" fill="none"/><text x="170" y="90" font-size="12" text-anchor="middle" fill="currentColor">Right to Left Traversal</text></svg>
+
+
+
+
+
+
