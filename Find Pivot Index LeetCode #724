@@ -1,0 +1,39 @@
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        int total = 0, left = 0;
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            total += arr[i];
+        }
+
+        for (int i = 0; i < n; i++) {
+            int right = total - left - arr[i];
+
+            if (left == right) {
+                System.out.println(i);
+                return;
+            }
+
+            left += arr[i];
+        }
+
+        System.out.println(-1);
+    }
+}
+
+Input: [1, 7, 3, 6, 5, 6]
+
+Output: 3
+
+Left sum = 1 + 7 + 3 = 11
+
+Right sum = 5 + 6 = 11
+
+Both are equal. So pivot index = 3.
