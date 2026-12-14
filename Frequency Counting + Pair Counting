@@ -1,0 +1,25 @@
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+            map.put(arr[i], map.getOrDefault(arr[i], 0) + 1);
+        }
+        int pairs = 0;
+        for (int freq : map.values()) {
+            pairs += freq / 2;
+        }
+        System.out.println(pairs);
+    }
+}
+
+Test Case 2
+
+Input: [1, 1, 1, 1, 1, 2, 2]      [1,1], [1,1], [2,2] = 3 pairs
+
+Output: 3
+Colour 1 forms two pairs, and colour 2 forms one pair. One sock remains unmatched.
