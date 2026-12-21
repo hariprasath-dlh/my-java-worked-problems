@@ -1,0 +1,25 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n=5;
+        for(int row=0; row<n; row++){
+            for(int col=0; col<=row; col++){
+                if( (row + col)%2 == 0){
+                    System.out.print("1");
+                }else{
+                    System.out.print("0");
+                }
+            }
+            System.out.println();
+        }
+    }
+}
+Formula:
+- (row + col) % 2 == 0 → 1
+- Otherwise → 0
+
+1
+01
+101
+0101
+10101
