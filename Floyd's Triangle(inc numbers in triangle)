@@ -1,19 +1,18 @@
-import java.util.Scanner;
+import java.util.*;
 class Main {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int n = sc.nextInt();
-        int number = 1;
-        for (int row = 0; row < n; row++) {
-            for (int col = 0; col <= row; col++) {
-                System.out.print(number + " ");
-                number++;
+        int n=5;
+        int num = 1;
+        for(int row=0; row<n; row++){
+            for(int col=0; col<=row; col++){
+                System.out.print(num+" ");
+                num++;
             }
             System.out.println();
         }
-        sc.close();
     }
 }
+
 
 1
 2  3
