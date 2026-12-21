@@ -1,0 +1,27 @@
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int n=5;
+        char alphabet = 'A';
+        for(int row=0; row<n; row++){
+            for(int col=0; col<=row; col++){
+                System.out.print(alphabet + " ");
+                alphabet++;
+            }
+             System.out.println();
+        }
+       
+    }
+}
+
+
+இங்கே முக்கியமான விஷயம்:
+- Alphabet count ஒவ்வொரு row-விலும் அதிகரிக்கும்.
+- Alphabet value தொடர்ந்து அதிகரிக்கும்.
+- அதனால் alphabet variable-ஐ outer loop-க்கு வெளியே declare செய்ய வேண்டும்.
+
+A
+B C
+D E F
+G H I J
+K L M N O
