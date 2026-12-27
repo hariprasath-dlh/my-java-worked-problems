@@ -1,0 +1,18 @@
+import java.util.*;
+public class Main{
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		String str = sc.nextLine().trim();
+		
+		if(str.isEmpty()){
+		    System.out.print(" Word count is 0");
+		}
+		else{
+		    String[] words = str.split("\\s+");
+		    System.out.print("word count: "+words.length);
+		}
+	
+	}
+}
+
+hari prasath LV   -------> 3
