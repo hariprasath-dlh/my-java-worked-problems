@@ -1,31 +1,27 @@
-import java.util.*;
-public class Main{
-	public static void main(String[] args) {
-		Scanner sc = new Scanner(System.in);
-		int s = sc.nextInt();
-		int[] arr = new int[s];
-		for(int i=0; i<s; i++){
-		    arr[i] = sc.nextInt();
-		}
-		int target = sc.nextInt();
-		boolean found = false;
-		for(int i=0; i<s; i++){
-		    for(int j=i+1; j<s; j++){
-		        if(arr[i] + arr[j] == target ){
-		            System.out.print(arr[i]+ " + "+ arr[j]+ " = "+ target);
-		            found = true;
-		            break;
-		        }
-		    }
-		    if(found){
-		        break;
-		    }
-		}
-		if(!found){
-		    System.out.print("No Parired Element  sum is found");
-		}
-	}
+import java.util.HashSet;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {2, 7, 11, 15};
+        int target = 17;
+
+        HashSet<Integer> set = new HashSet<>();
+
+        for (int i = 0; i < arr.length; i++) {
+
+            int num = target - arr[i];
+
+            if (set.contains(num)) {
+                System.out.println(num + " " + arr[i]);
+                return;
+            }
+
+            set.add(arr[i]);
+        }
+    }
 }
+
 output:
 size = 5
 1 2 3 4 5
