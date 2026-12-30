@@ -1,24 +1,23 @@
-import java.util.HashSet;
-
+import java.util.*;
 public class Main {
     public static void main(String[] args) {
-
-        int[] arr = {2, 7, 11, 15};
-        int target = 17;
-
-        HashSet<Integer> set = new HashSet<>();
-
-        for (int i = 0; i < arr.length; i++) {
-
-            int num = target - arr[i];
-
-            if (set.contains(num)) {
-                System.out.println(num + " " + arr[i]);
-                return;
-            }
-
-            set.add(arr[i]);
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+        for(int i=0; i<n; i++){
+            arr[i] = sc.nextInt();
         }
+        int target = sc.nextInt();
+       HashMap<Integer, Integer> map = new HashMap<>();
+       for(int i=0; i<arr.length; i++){
+           int num = target - arr[i];
+           if(map.containsKey(num)){
+               System.out.print(map.get(num)+" "+i);
+               return;
+           }
+           map.put(arr[i], i);
+       }
+       System.out.print("Pain Not Found");
     }
 }
 
